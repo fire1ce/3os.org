@@ -63,8 +63,15 @@ plugins:
       lang: 'en'
   - exclude-search:
       exclude:
-        - blog.md
+        - blog/archive/**
   - awesome-pages
+  - blog:
+      blog_dir: blog
+      post_dir: "{blog}/posts"
+      blog_toc: true
+      archive: true
+      categories: true
+      pagination: true
   - tags
     # tags_file: tags.md
   - meta-descriptions
@@ -78,11 +85,21 @@ plugins:
   - git-revision-date-localized:
       type: timeago
       enable_creation_date: true
+      exclude:
+        - about/native-capability-triangle.md
+        - blog/**
+        - history.md
+        - projects/**
   - social
   - git-authors:
       sort_authors_by: contribution
       show_email_address: false
       show_contribution: true
+      exclude:
+        - about/native-capability-triangle.md
+        - blog/**
+        - history.md
+        - projects/**
 
 extra:
   social:

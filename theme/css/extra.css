@@ -11,6 +11,123 @@
 [data-md-color-scheme='slate'] {
   --md-hue: 215;
 }
+
+/* Home uses the same Material palette and spacing as the documentation. */
+.os-home {
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+/* Keep Material's navigation drawer available without rendering an empty page
+   body below the dedicated home surface. */
+.os-home + .md-main {
+  flex-grow: 0;
+}
+
+.os-home + .md-main .md-content {
+  display: none;
+}
+
+.os-home__hero {
+  background: linear-gradient(135deg, var(--md-primary-fg-color--dark), var(--md-primary-fg-color));
+  color: var(--md-primary-bg-color);
+}
+
+.os-home__hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  min-height: min(44rem, calc(100svh - 4.8rem));
+  padding: clamp(3rem, 9vw, 7rem) 1.2rem;
+}
+
+.os-home__copy {
+  max-width: 38rem;
+}
+
+.os-home__copy h1 {
+  margin: 0.35rem 0 1rem;
+  color: inherit;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1.05;
+}
+
+.os-home__copy > p:not(.os-home__eyebrow) {
+  max-width: 34rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.os-home__eyebrow {
+  margin: 0;
+  font: 700 0.72rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.os-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.os-home__actions .md-button {
+  border-color: currentColor;
+  color: inherit;
+}
+
+.os-home__actions .md-button--primary {
+  background: var(--md-primary-bg-color);
+  color: var(--md-primary-fg-color);
+}
+
+.os-home__image {
+  width: 100%;
+  height: auto;
+  filter: grayscale(75%);
+}
+
+.os-home__paths {
+  padding: clamp(2.4rem, 6vw, 5rem) 1.2rem;
+}
+
+.os-home__paths > h2 {
+  margin-top: 0;
+}
+
+.os-home__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.os-home__cards article {
+  padding: 1.15rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.35rem;
+  background: var(--md-code-bg-color);
+}
+
+.os-home__cards h3 {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 50rem) {
+  .os-home__hero-grid,
+  .os-home__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .os-home__hero-grid {
+    min-height: 0;
+  }
+
+  .os-home__image {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+}
 /* border-radius of the code section*/
 .md-typeset code {
   border-radius: 5px;

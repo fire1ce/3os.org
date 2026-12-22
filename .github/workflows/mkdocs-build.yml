@@ -40,7 +40,28 @@ jobs:
       - name: Build
         run: |
           pip install -r requirements.txt
-          mkdocs build --site-dir "$RUNNER_TEMP/site"
+          mkdocs build --strict --site-dir "$RUNNER_TEMP/site-a"
+          mkdocs build --strict --site-dir "$RUNNER_TEMP/site-b"
+          diff -qr "$RUNNER_TEMP/site-a" "$RUNNER_TEMP/site-b"
+          plugin_version=$(python -c 'from importlib.metadata import version; print(version("mkdocs-embed-external-markdown"))')
+          plugin_commit=340bdaa81eae78223d379ff5abc0cb942c00a7f2
+          plugin_hash=$(python - <<'PY'
+          import hashlib, importlib.metadata
+          dist = importlib.metadata.distribution("mkdocs-embed-external-markdown")
+          rows = []
+          for item in sorted(dist.files or [], key=lambda path: str(path)):
+              path = dist.locate_file(item)
+              if path.is_file():
+                  rows.append(str(item).encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+          print(hashlib.sha256(b"\n".join(rows)).hexdigest())
+          PY
+          )
+          python tools/z_build_receipt.py \
+            --site "$RUNNER_TEMP/site-a" \
+            --plugin-commit "$plugin_commit" \
+            --plugin-version "$plugin_version" \
+            --plugin-artifact-sha256 "$plugin_hash" \
+            --output "$RUNNER_TEMP/3os-z-receipt.json"
 
   deploy:
     if: github.event_name != 'pull_request'
@@ -66,4 +87,5 @@ jobs:
           pip install -r requirements.txt
           git fetch origin main
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-          mkdocs gh-deploy
+          mkdocs build --strict --site-dir "$RUNNER_TEMP/site"
+          mkdocs gh-deploy --strict

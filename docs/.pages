@@ -11,5 +11,8 @@ nav:
 - Android: android
 - Penetration Testing: penetration-testing
 - HomeLab: homelab
+- Open Source: projects
+- About: about
 - Utilities: utilities
-- What's New: blog.md
+- History: history.md
+- Blog: blog

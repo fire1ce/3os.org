@@ -11,4 +11,5 @@ tags: [portfolio, resume]
     display: inline;
 </style>
 
-{{ external_markdown('https://raw.githubusercontent.com/fire1ce/fire1ce/main/README.md', '') }}
+The public portfolio is maintained at [GitHub](https://github.com/fire1ce) and
+[LinkedIn](https://www.linkedin.com/in/stas-yakobov).
