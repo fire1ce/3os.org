@@ -1,0 +1,4 @@
+title: Open Source
+nav:
+  - index.md
+  - MkDocs Embed External Markdown: mkdocs-embed-external-markdown.md
