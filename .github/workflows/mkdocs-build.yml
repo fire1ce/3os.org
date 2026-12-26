@@ -60,8 +60,7 @@ jobs:
             --site "$RUNNER_TEMP/site-a" \
             --plugin-commit "$plugin_commit" \
             --plugin-version "$plugin_version" \
-            --plugin-artifact-sha256 "$plugin_hash" \
-            --output "$RUNNER_TEMP/3os-z-receipt.json"
+            --plugin-artifact-sha256 "$plugin_hash"
 
   deploy:
     if: github.event_name != 'pull_request'
