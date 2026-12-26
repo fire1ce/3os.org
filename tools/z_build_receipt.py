@@ -42,7 +42,6 @@ def main() -> int:
     parser.add_argument("--plugin-commit", required=True)
     parser.add_argument("--plugin-version", required=True)
     parser.add_argument("--plugin-artifact-sha256", required=True)
-    parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
     repository = args.repository.resolve()
@@ -72,8 +71,7 @@ def main() -> int:
     }
     encoded = json.dumps(body, sort_keys=True, separators=(",", ":")).encode()
     result = {**body, "receipt_root": hashlib.sha256(b"3os:native-build-z-tuple\0" + encoded).hexdigest()}
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 
 
